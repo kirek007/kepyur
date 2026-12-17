@@ -14,15 +14,16 @@ cmake --build "$OUT/libusb"
 cmake --install "$OUT/libusb" >/dev/null
 
 # devourer finds libusb with pkg-config; emcmake passes EM_PKG_CONFIG_PATH on, and nix's pkg-config wrapper reads
-# its per-platform variable instead of PKG_CONFIG_PATH
+# its per-platform variable instead of PKG_CONFIG_PATH (plain PKG_CONFIG_PATH: an ordinary pkg-config, as in web/Dockerfile)
 EM_PKG_CONFIG_PATH=$OUT/prefix/lib/pkgconfig PKG_CONFIG_PATH_x86_64_unknown_linux_gnu=$OUT/prefix/lib/pkgconfig \
+  PKG_CONFIG_PATH=$OUT/prefix/lib/pkgconfig \
   emcmake cmake -S "$ROOT/web" -B "$OUT/wasm" -G Ninja -DCMAKE_BUILD_TYPE=Release -DLIBUSB_PREFIX="$OUT/prefix" \
   -DMIPS_AS="$(tool as)" -DMIPS_LD="$(tool ld)" -DMIPS_OBJCOPY="$(tool objcopy)" >/dev/null
 cmake --build "$OUT/wasm" --target kepyur
 
 # the page (web/app, Svelte) into $OUT/site; the radio (worker.js, wsdr_bulkin.js, kepyur.js, kepyur.wasm) under r/BUILD/: a URL per
 # build, so a cache or CDN can never pair one build's kepyur.js with another's wasm
-export KEPYUR_BUILD=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo dev)
+export KEPYUR_BUILD=${KEPYUR_BUILD:-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo dev)}
 BUILD=$KEPYUR_BUILD
 npm ci --prefix "$ROOT/web/app" --no-audit --no-fund
 npm run build --prefix "$ROOT/web/app"

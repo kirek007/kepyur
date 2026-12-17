@@ -2,12 +2,14 @@
 // isolation headers the WebAssembly threads need (on GitHub Pages the site's service worker, sw.js, adds them instead).
 // localhost counts as a secure context, which WebUSB requires.
 //   node web/serve.mjs [port] [directory]
+// KEPYUR_HOST sets the address it listens on (default 127.0.0.1; web/Dockerfile uses 0.0.0.0 inside the container).
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const port = Number(process.argv[2] ?? 8080);
+const host = process.env.KEPYUR_HOST || '127.0.0.1';
 const root = process.argv[3] ? resolve(process.argv[3]) : join(fileURLToPath(new URL('..', import.meta.url)), 'build', 'web', 'site');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.ttf': 'font/ttf', '.bmp': 'image/bmp' };
@@ -28,4 +30,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end('not found');
   }
-}).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}/`));
+}).listen(port, host, () => console.log(`http://localhost:${port}/`));

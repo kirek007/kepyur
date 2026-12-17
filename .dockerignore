@@ -1,0 +1,9 @@
+# what the web image (web/Dockerfile) does not need: build output, node_modules, Android and recordings
+.git
+build/
+**/node_modules/
+android/
+docs/
+logs/
+rec/
+*.cs16
