@@ -1,0 +1,4 @@
+# shell scripts keep LF on Windows checkouts (core.autocrlf) so they still run in Docker, WSL and Git Bash
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

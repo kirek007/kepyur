@@ -80,6 +80,10 @@ Settings and the readout.
 - **Linux:** keep the `rtw88_8822bu` driver off the adapter and give your user access to it (a udev rule).
 - **macOS:** nothing to set up.
 
+**Run it from source on Windows:** install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and
+Git, clone this repository, and double-click `start-windows.cmd`. It builds the web version and opens it on
+http://localhost:8080. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#the-web-version-on-windows-or-without-nix).
+
 ## Known issues
 
 - **Quest:** the picture freezes for about 2.5 s once every one to four minutes while the app restarts the

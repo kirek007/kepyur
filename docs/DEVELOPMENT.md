@@ -67,6 +67,22 @@ scripts/build-android.sh quest  # the Quest build: .../apk/quest/debug/app-quest
 scripts/build-web.sh          # build/web/site; serve it with: node web/serve.mjs (http://localhost:8080)
 ```
 
+### The web version on Windows (or without Nix)
+
+`start-windows.cmd` in the repository's root builds the web version in Docker and serves it on
+http://localhost:8080 (`start-windows.cmd 9000` for another port). It needs Docker Desktop, running, and Git; it
+fetches the submodules if they are missing. The first build takes a few minutes, later ones reuse emscripten's
+and npm's caches. Press a key in its window to stop the server. The adapter is still reached from the browser on
+the host over WebUSB, so Docker needs no USB access; Windows still needs the WinUSB driver (Zadig) for the adapter.
+
+The same by hand, on any system with Docker (`web/Dockerfile`: emscripten 4.0.12 as in `shell.nix`, Ubuntu's
+mipsel binutils):
+
+```sh
+docker build -f web/Dockerfile --build-arg KEPYUR_BUILD=$(git rev-parse --short HEAD) -t kepyur-web .
+docker run --rm -p 127.0.0.1:8080:8080 kepyur-web
+```
+
 ## On the phone
 
 The adapter takes the USB-C port, so adb runs over Wi-Fi (Developer options → Wireless debugging):
